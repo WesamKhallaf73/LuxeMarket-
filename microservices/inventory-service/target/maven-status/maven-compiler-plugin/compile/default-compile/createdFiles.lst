@@ -1,0 +1,6 @@
+com/luxemarket/inventoryservice/repository/InventoryRepository.class
+com/luxemarket/inventoryservice/InventoryServiceApplication.class
+com/luxemarket/inventoryservice/model/Inventory.class
+com/luxemarket/inventoryservice/dto/InventoryResponse.class
+com/luxemarket/inventoryservice/dto/InventoryResponse$Helper.class
+com/luxemarket/inventoryservice/controller/InventoryController.class

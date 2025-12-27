@@ -10,11 +10,14 @@ const Home = () => {
     const [products, setProducts] = useState([]);
 
     useEffect(() => {
-        fetch('http://localhost:3002/api/products')
+        fetch('/api/products')
             .then(res => res.json())
             .then(data => setProducts(data))
             .catch(err => console.error('Error fetching products:', err));
     }, []);
+
+    // Derive unique categories from products
+    const categories = [...new Set(products.map(p => p.category))];
 
     return (
         <main>
@@ -22,23 +25,32 @@ const Home = () => {
 
             <Features />
 
-            {/* Featured Categories (Simplified for now) */}
+            {/* Featured Categories */}
             <section className="section-padding container">
                 <h2 className="h2" style={{ textAlign: 'center' }}>Shop by Category</h2>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem', marginTop: '2rem' }}>
-                    {['Electronics', 'Fashion', 'Home', 'Accessories'].map((cat, i) => (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '1rem', marginTop: '2rem' }}>
+                    {categories.map((cat, i) => (
                         <Link key={i} to={`/shop?category=${cat}`} className="category-card" style={{
                             background: 'var(--color-surface)',
-                            padding: '2rem',
+                            padding: '1.5rem',
                             borderRadius: 'var(--radius-md)',
                             textAlign: 'center',
                             fontWeight: '600',
                             cursor: 'pointer',
                             transition: 'all 0.3s',
-                            display: 'block' // Added display: 'block' for Link
+                            display: 'block',
+                            border: '1px solid transparent'
                         }}
-                            onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-primary)'; e.currentTarget.style.color = 'white'; }}
-                            onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--color-surface)'; e.currentTarget.style.color = 'var(--color-text-main)'; }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.background = 'var(--color-primary)';
+                                e.currentTarget.style.color = 'white';
+                                e.currentTarget.style.transform = 'translateY(-5px)';
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.background = 'var(--color-surface)';
+                                e.currentTarget.style.color = 'var(--color-text-main)';
+                                e.currentTarget.style.transform = 'translateY(0)';
+                            }}
                         >
                             {cat}
                         </Link>
@@ -53,7 +65,7 @@ const Home = () => {
                         <span style={{ color: 'var(--color-accent)', fontWeight: '600', letterSpacing: '1px' }}>CURATED FOR YOU</span>
                         <h2 className="h2" style={{ marginBottom: 0 }}>Featured Products</h2>
                     </div>
-                    <button className="btn btn-secondary">View All</button>
+                    <Link to="/shop" className="btn btn-secondary">View All</Link>
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '2rem' }}>
@@ -81,9 +93,9 @@ const Home = () => {
                             <p style={{ maxWidth: '600px', margin: '0 auto 2rem', color: '#e2e8f0', fontSize: '1.1rem' }}>
                                 Get up to 40% off on selected premium items this week.
                             </p>
-                            <button className="btn" style={{ background: 'white', color: 'var(--color-primary)' }}>
+                            <Link to="/shop" className="btn" style={{ background: 'white', color: 'var(--color-primary)', display: 'inline-block', textDecoration: 'none' }}>
                                 Shop Deals
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>

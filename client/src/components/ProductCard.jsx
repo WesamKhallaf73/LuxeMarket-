@@ -34,7 +34,7 @@ const ProductCard = ({ product }) => {
   return (
     <div className="product-card" onClick={() => navigate(`/product/${product.id}`)} style={{ cursor: 'pointer' }}>
       <div className="product-image-container">
-        <img src={product.image} alt={product.name} className="product-image" />
+        <img src={product.imageUrl || product.image} alt={product.name} className="product-image" />
         <div className="product-overlay">
           <button className="icon-btn" onClick={handleAddToCart} title="Add to Cart">
             <ShoppingBag size={20} />
@@ -50,7 +50,7 @@ const ProductCard = ({ product }) => {
             <Heart size={20} fill={isWishlisted ? 'currentColor' : 'none'} />
           </button>
         </div>
-        {product.discount && <span className="badge discount">-{product.discount}%</span>}
+        {product.discount > 0 && <span className="badge discount">-{product.discount}%</span>}
         {product.isNew && <span className="badge new">New</span>}
       </div>
 

@@ -29,8 +29,8 @@ const Header = () => {
                     <ul className="nav-links">
                         <li><Link to="/">Home</Link></li>
                         <li><Link to="/shop">Shop</Link></li>
-                        <li><Link to="/categories">Categories</Link></li>
-                        <li><Link to="/new-arrivals">New Arrivals</Link></li>
+                        <li><Link to="/shop">Categories</Link></li>
+                        <li><Link to="/shop">New Arrivals</Link></li>
                         <li><Link to="/about">About</Link></li>
                     </ul>
                 </nav>

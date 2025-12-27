@@ -12,8 +12,8 @@ const Shop = () => {
         setLoading(true);
         // Construct URL based on presence of category
         const url = category
-            ? `http://localhost:3002/api/products?category=${category}`
-            : 'http://localhost:3002/api/products';
+            ? `/api/products?category=${category}`
+            : '/api/products';
 
         fetch(url)
             .then(res => res.json())

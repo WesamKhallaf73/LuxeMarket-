@@ -5,69 +5,69 @@ import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 
 const ProductDetails = () => {
-    const { id } = useParams();
-    const [product, setProduct] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const { addToCart } = useCart();
-    const { addToast } = useToast();
+  const { id } = useParams();
+  const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const { addToCart } = useCart();
+  const { addToast } = useToast();
 
-    useEffect(() => {
-        fetch(`http://localhost:3002/api/products/${id}`)
-            .then(res => res.json())
-            .then(data => {
-                setProduct(data);
-                setLoading(false);
-            })
-            .catch(err => {
-                console.error('Error fetching product:', err);
-                setLoading(false);
-            });
-    }, [id]);
+  useEffect(() => {
+    fetch(`/api/products/${id}`)
+      .then(res => res.json())
+      .then(data => {
+        setProduct(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Error fetching product:', err);
+        setLoading(false);
+      });
+  }, [id]);
 
-    const handleAddToCart = () => {
-        addToCart(product);
-        addToast(`Added ${product.name} to cart`);
-    };
+  const handleAddToCart = () => {
+    addToCart(product);
+    addToast(`Added ${product.name} to cart`);
+  };
 
-    if (loading) return <div className="container section-padding">Loading...</div>;
-    if (!product) return <div className="container section-padding">Product not found. <Link to="/shop">Back to Shop</Link></div>;
+  if (loading) return <div className="container section-padding">Loading...</div>;
+  if (!product) return <div className="container section-padding">Product not found. <Link to="/shop">Back to Shop</Link></div>;
 
-    return (
-        <div className="container section-padding">
-            <Link to="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '2rem', color: 'var(--color-text-muted)' }}>
-                <ArrowLeft size={16} /> Back to Shop
-            </Link>
+  return (
+    <div className="container section-padding">
+      <Link to="/shop" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '2rem', color: 'var(--color-text-muted)' }}>
+        <ArrowLeft size={16} /> Back to Shop
+      </Link>
 
-            <div className="product-details-grid">
-                <div className="product-image-large">
-                    <img src={product.image} alt={product.name} />
-                </div>
+      <div className="product-details-grid">
+        <div className="product-image-large">
+          <img src={product.imageUrl || product.image} alt={product.name} />
+        </div>
 
-                <div className="product-info-col">
-                    <div className="product-meta">
-                        <span className="badge">{product.category}</span>
-                        <div className="rating">
-                            <Star size={16} fill="#fbbf24" stroke="#fbbf24" />
-                            <span>{product.rating}</span>
-                        </div>
-                    </div>
-
-                    <h1 className="h2" style={{ marginBottom: '1rem' }}>{product.name}</h1>
-                    <p className="price" style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--color-primary)', marginBottom: '1.5rem' }}>
-                        ${product.price}
-                    </p>
-
-                    <p className="description" style={{ color: 'var(--color-text-muted)', lineHeight: '1.7', marginBottom: '2rem' }}>
-                        {product.description}
-                    </p>
-
-                    <button className="btn btn-primary" onClick={handleAddToCart} style={{ width: '100%' }}>
-                        <ShoppingBag size={20} /> Add to Cart
-                    </button>
-                </div>
+        <div className="product-info-col">
+          <div className="product-meta">
+            <span className="badge">{product.category}</span>
+            <div className="rating">
+              <Star size={16} fill="#fbbf24" stroke="#fbbf24" />
+              <span>{product.rating}</span>
             </div>
+          </div>
 
-            <style jsx="true">{`
+          <h1 className="h2" style={{ marginBottom: '1rem' }}>{product.name}</h1>
+          <p className="price" style={{ fontSize: '1.5rem', fontWeight: '700', color: 'var(--color-primary)', marginBottom: '1.5rem' }}>
+            ${product.price}
+          </p>
+
+          <p className="description" style={{ color: 'var(--color-text-muted)', lineHeight: '1.7', marginBottom: '2rem' }}>
+            {product.description}
+          </p>
+
+          <button className="btn btn-primary" onClick={handleAddToCart} style={{ width: '100%' }}>
+            <ShoppingBag size={20} /> Add to Cart
+          </button>
+        </div>
+      </div>
+
+      <style jsx="true">{`
         .product-details-grid {
           display: grid;
           grid-template-columns: 1fr;
@@ -114,8 +114,8 @@ const ProductDetails = () => {
           gap: 4px;
         }
       `}</style>
-        </div>
-    );
+    </div>
+  );
 };
 
 export default ProductDetails;

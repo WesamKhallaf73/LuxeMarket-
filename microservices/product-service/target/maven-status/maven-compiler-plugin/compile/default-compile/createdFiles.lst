@@ -1,0 +1,6 @@
+com/luxemarket/productservice/ProductServiceApplication.class
+com/luxemarket/productservice/model/Product$ProductBuilder.class
+com/luxemarket/productservice/repository/ProductRepository.class
+com/luxemarket/productservice/controller/ProductController.class
+com/luxemarket/productservice/DataLoader.class
+com/luxemarket/productservice/model/Product.class

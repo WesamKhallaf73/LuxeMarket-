@@ -1,0 +1,9 @@
+com/luxemarket/orderservice/dto/OrderLineItemsDto.class
+com/luxemarket/orderservice/client/InventoryClient.class
+com/luxemarket/orderservice/model/OrderLineItems.class
+com/luxemarket/orderservice/dto/InventoryResponse.class
+com/luxemarket/orderservice/controller/OrderController.class
+com/luxemarket/orderservice/model/Order.class
+com/luxemarket/orderservice/OrderServiceApplication.class
+com/luxemarket/orderservice/repository/OrderRepository.class
+com/luxemarket/orderservice/dto/OrderRequest.class

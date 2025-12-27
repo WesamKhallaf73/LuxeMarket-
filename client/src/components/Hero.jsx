@@ -1,12 +1,13 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
     return (
         <section className="hero">
             <div className="container hero-container">
                 <div className="hero-content">
-                    <span className="hero-badge animate-fade-in delay-100">New Collection 2024</span>
+                    <span className="hero-badge animate-fade-in delay-100">New Collection 2026</span>
                     <h1 className="hero-title animate-fade-in delay-200">
                         Discover Products That <br />
                         <span className="highlight">Elevate Your Lifestyle</span>
@@ -15,12 +16,12 @@ const Hero = () => {
                         Experience the perfect blend of premium design, exceptional quality, and modern functionality. curated for the discerning taste.
                     </p>
                     <div className="hero-cta animate-fade-in delay-400">
-                        <button className="btn btn-primary">
+                        <Link to="/shop" className="btn btn-primary" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                             Shop Now <ArrowRight size={18} />
-                        </button>
-                        <button className="btn btn-secondary">
+                        </Link>
+                        <Link to="/shop" className="btn btn-secondary" style={{ textDecoration: 'none', display: 'inline-block' }}>
                             Explore Categories
-                        </button>
+                        </Link>
                     </div>
                 </div>
                 <div className="hero-image-wrapper animate-fade-in delay-500">

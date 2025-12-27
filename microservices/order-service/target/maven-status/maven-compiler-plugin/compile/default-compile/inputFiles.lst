@@ -1,0 +1,9 @@
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/dto/InventoryResponse.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/dto/OrderLineItemsDto.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/controller/OrderController.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/client/InventoryClient.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/model/Order.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/model/OrderLineItems.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/repository/OrderRepository.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/OrderServiceApplication.java
+/Users/wesamkhallaf/Documents/Antigravity_Projects/ECommerceApp/microservices/order-service/src/main/java/com/luxemarket/orderservice/dto/OrderRequest.java
